@@ -1,0 +1,107 @@
+---
+title: "Diabetes mellitus in Indonesia's National Health Insurance, 2015-2024"
+subtitle: "Who is served, where the patients are treated, which complications and costs follow, and who is missing"
+author: "ARC Research Center, Non-Communicable Diseases"
+date: "2026-11-28"
+date-format: "D MMMM YYYY"
+pagetitle: "Diabetes mellitus in Indonesia's National Health Insurance, 2015-2024 | ARC Institute"
+---
+
+```{=html}
+<!--
+==============================================================================
+NCD-A-11  Diabetes mellitus in Indonesia's National Health Insurance (JKN), 2015-2024  (canonical paper, English)
+
+HOW TO RUN IN RSTUDIO
+  1. Open NCD-A-11.Rproj (in the parent folder) in RStudio.
+  2. Open this file, analysis/Diabetes_JKN_Report.qmd, and press Render (or run quarto render Diabetes_JKN_Report.qmd in the analysis
+     folder). Output: analysis/Diabetes_JKN_Report.html. The numbers behind every exhibit go to analysis/outputs/tables/, one workbook of
+     them to analysis/outputs/diabetes_jkn_report_tables.xlsx, and the register of every number in the text to analysis/outputs/_numbers.csv.
+     The render reads the raw sample files of the Dataverse in place (read only, through ONE variable, ARC_DATAVERSE; default
+     $ARC_DATAVERSE), cleans them and computes every table itself: no database and no password. It takes about 15 minutes and
+     up to 16 GB of memory.
+
+FLOW
+  Dataverse: Nesting/Diabetes (member, FKRTL) and Nesting/Reguler (member, FKRTL, FKTP partitions)    raw sample files
+  R/00_extract.R   read the files, keep the columns used (no decisions)
+  R/01_clean.R     case definition, visit universe, patient table; the decisions D1 to D8 and the corrections C1 to C4 are at the top of the file
+  R/02_tables.R, R/02b_edition3_objects.R   every number of the analysis as list A (the objects of the earlier engine and the 24 rebuilt objects)
+  R/04_setup.R     packages, options, ARC style (R/arc_style.R)
+  R/05_objects.R   builds list A, English labels
+  R/06_house.R     palette and helpers of the exhibits; R/arc_equity.R concentration index (reference)
+  R/07_text_helpers.R, R/08_numbers.R   number register of the text, derived objects
+  R/09_figures.R, R/10_exhibit_tables.R   every figure and every table
+  sections/*.qmd   the chapters of the paper
+  references.bib, R/apa.csl   the sources and their style
+  R/03_check_bundle.R, R/03_check_printed.R   optional parity checks (not run by the render)
+  outputs/         everything the render writes
+==============================================================================
+-->
+```
+
+```{r}
+#| label: setup
+#| include: false
+# Setup of the render: stops unless the render runs in the analysis folder (Quarto runs the chunks of a document in the folder of the
+# document), then runs the steps of the paper in order. Reads the raw sample files through R/00_extract.R and data/; writes outputs/.
+stopifnot(file.exists("Diabetes_JKN_Report.qmd"))
+source(file.path("R", "04_setup.R"))          # step 4: packages, options, ARC style
+source(file.path("R", "05_objects.R"))        # step 5: list A from the raw files, English labels
+source(file.path("R", "06_house.R"))          # step 6: centre palette, chart theme, helpers of the exhibits
+source(file.path("R", "07_text_helpers.R"))   # step 7: number register, table helper, run information
+source(file.path("R", "08_numbers.R"))        # step 8: derived objects and every number quoted in the text, registered once
+source(file.path("R", "09_figures.R"))        # step 9: figures
+source(file.path("R", "10_exhibit_tables.R")) # step 10: tables
+source(file.path("R", "11_export_workbook.R"))# step 11: companion workbooks
+knitr::opts_chunk$set(dev = "svglite", fig.ext = "svg", fig.align = "center", out.width = "100%")   # vector figures
+```
+
+::: {.edition-line}
+**Edition 6, 28 November 2026.**
+
+**Author and analysis:** ARC Research Center, Non-Communicable Diseases.
+:::
+
+# Abstract {.unnumbered}
+
+**Background.** The Indonesia Health Survey of 2023 measured diabetes in `r N$ski_meas$text` of the population by a blood glucose test. In the survey, `r N$ski_diag$text` of people aged 15 years and older reported a diagnosis by a physician. The national health insurance scheme, *Jaminan Kesehatan Nasional* (JKN), pays for most diabetes care, but little is known from JKN claims about the number and profile of patients served, the care pathway and duration of care, complications reaching hospital, care costs or differences in access between members. The analysis described diabetes in JKN claims from 2015 to 2024 and addressed six research questions on the size and trend of the served population, patient profile, care pathway, continuity, complications and outcomes, cost, and inequality.
+
+**Methods.** The analysis used the BPJS Kesehatan Sample Data, weighted to national projections. A thematic cohort for diabetes (`r N$n_members$text` sampled members, `r N$n_cohort$text` patients with at least one hospital claim coded E10-E14) described the depth of care. The regular sample (one per cent) described trends, served rates and comparisons with all members. The analysis described patients served per 100,000 members and diabetes subgroups. Patients were compared with all members by age, sex, membership segment and island. Topics included primary care and hospital coverage, referral and distance to hospital, length of stay and severity, complications and comorbid conditions, avoidable admission and readmission, hospital spending from the verified amount, and the concentration of spending. Inequality by membership segment and island was assessed using a served rate per member, a concentration index and a chi-square test. The descriptive analysis compared exhibits with five hypotheses in the framework.
+
+**Findings.** In 2024, JKN served `r N$reg24$text` patients with a diabetes hospital claim, or `r N$rate24$text` per 100,000 members, `r N$rate_fold$text` times the rate of 2015. The served share was `r N$served_adult$text` of adult members against `r N$ski_diag$text` of adults with a diagnosis reported in the survey. Compared with all members, patients were older (`r N$age60_pat$text` aged 60 years or more) and more often women (`r N$fem_pat$text`), residents of Java (`r N$java_pat$text`), self-paying members (`r N$pbpu_pat$text`) or non-workers (`r N$bp_pat$text`). Primary care touched `r N$cov_touch$text` of patients, while `r N$cov_fkrtl$text` had hospital claims only, and outpatient hospital claims passed through the referral gate (`r N$gate_out19$text` in 2019) while admissions did not. Only `r N$no_comp$text` of patients had no recorded complication. Among patients, claims recorded neuropathy for `r N$comp_neuro$text` and hypertension for `r N$com_ht$text`. Diabetes was the admission diagnosis in `r N$acsc_pct$text` of cohort members' admissions. In the national projection, 2024 hospital claims for diabetes cost IDR `r N$cost24_tril$text` trillion. An inpatient claim cost `r N$inp_mult$text` times as much as an outpatient claim, the top 10% of patients accounted for `r N$par_10_share$text` of spending, and a patient with two or more complications cost `r N$cbc_mult$text` times as much as a patient with none. The served rate per member was `r N$icl_ratio$text` times as high for self-paying members as for subsidised members, and Maluku-Papua accounted for `r N$mp_pat$text` of patients against `r N$mp_gen$text` of members, while use and cost differed little by segment among patients in care (concentration index `r N$ci_visits$text` for visits).
+
+**Interpretation.** **JKN claims show diabetes care reaching a growing but still small share of adults, concentrated among older, Java-based and self-paying members, organised around hospital outpatient clinics and costly where complications and admissions occur.** The served rate is a floor under the disease, because undiagnosed people and people outside the scheme do not appear, and the inequality arises at the entrance to care and not in the care received. Linking claims to laboratory results, dispensed medicines and deaths, and tracking the served rate by membership segment and province would allow monitoring of control, adherence and access.
+
+**Keywords:** diabetes mellitus; national health insurance; claims data; care cascade; complications; health care costs; health inequality; Indonesia; JKN
+
+{{< include sections/p01_introduction.qmd >}}
+
+{{< include sections/p02_framework.qmd >}}
+
+{{< include sections/p03_data.qmd >}}
+
+{{< include sections/p05_methods.qmd >}}
+
+{{< include sections/p06_results.qmd >}}
+
+{{< include sections/p08_discussion.qmd >}}
+
+{{< include sections/p09_data_required.qmd >}}
+
+{{< include sections/p11_answers.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
+
+{{< include sections/p10_appendix.qmd >}}
+
+```{r}
+#| label: write-outputs
+#| include: false
+# Closing steps: the register of every number quoted in the text (outputs/_numbers.csv) and the companion workbooks
+# (outputs/tables_diabetes_jkn.xlsx and outputs/diabetes_jkn_report_tables.xlsx).
+write_numbers()
+write_workbook()
+```

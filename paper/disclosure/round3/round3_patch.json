@@ -1,0 +1,202 @@
+{
+"paper": 12,
+"figures": 52,
+"figure_edits": {
+"10": [
+[
+" \"Arial\";' textLength='58.94px' lengthAdjust='spacingAndGlyphs'>58,063 (4.5%)</text>\n<text x='92.36' y='297.32' style='font-size: 9.39px; font-family: \"Arial\";'",
+"</text>\n</g>\n<g clip-path='url(#cpMC4wMHw1NzYuMDB8MC4wMHwzNjAuMDA=)'>\n<polyline points='82.33,324.82 82.33,5.98 ' style='stroke-width: 0.75; stroke-linecap: squ",
+">0.9%",
+256
+]
+],
+"30": [
+[
+"ct x='209.26' y='222.46' width='16.22' height='12.09' style='stroke-width: 1.16; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #6B5B95;' />\n",
+"<rect x='452.61' y='231.29' width='16.22' height='3.27' style='stroke-width: 1.16; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #6B5B95;' /",
+"",
+512
+]
+],
+"33": [
+[
+"ngthAdjust='spacingAndGlyphs'>incomplete</text>\n",
+"<rect x='260.42' y='39.73' width='33.69' height=",
+"",
+2048
+],
+[
+"n: miter; fill: #6B5B95;' />\n<text x='84.77' y='",
+"' text-anchor='middle' style='font-size: 8.54px;",
+"277.79",
+128
+],
+[
+"style='font-size: 8.54px; font-family: \"Arial\";'",
+"' text-anchor='middle' style='font-size: 8.54px;",
+">n&lt;10</text>\n<text x='132.89' y='277.79",
+256
+],
+[
+"style='font-size: 8.54px; font-family: \"Arial\";'",
+"' text-anchor='middle' style='font-size: 8.54px;",
+">n&lt;10</text>\n<text x='181.01' y='277.79",
+256
+],
+[
+"style='font-size: 8.54px; font-family: \"Arial\";'",
+"' text-anchor='middle' style='font-size: 8.54px;",
+">n&lt;10</text>\n<text x='229.14' y='277.79",
+256
+],
+[
+"style='font-size: 8.54px; font-family: \"Arial\";'",
+"</text>\n<text x='277.26' y='36.68' text-anchor='",
+">n&lt;10",
+128
+]
+],
+"35": [
+[
+"oke: none; fill: #FFFFFF;' />\n<polyline points='",
+"241.70,232.65 363.38,212.72 485.06,200.34 ' styl",
+"",
+128
+],
+[
+"5A; stroke-linecap: butt;' />\n<polyline points='",
+"241.70,244.13 363.38,213.93 485.06,189.46 ' styl",
+"",
+128
+],
+[
+"86; stroke-linecap: butt;' />\n<polyline points='",
+"241.70,149.59 363.38,71.37 485.06,29.08 ' style=",
+"",
+128
+],
+[
+"17; stroke-linecap: butt;' />\n<polyline points='",
+"241.70,239.00 363.38,202.15 485.06,173.15 ' styl",
+"",
+128
+],
+[
+".13; stroke: #6B5B95; stroke-linecap: butt;' />\n",
+"<circle cx='241.70' cy='149.59' r='2.52' style='",
+"",
+256
+],
+[
+"'stroke-width: 0.77; stroke: #8F3B17; fill: #8F3B17;' />\n<circle cx='485.06' cy='29.08' r='2.52' style='stroke-width: 0.77; stroke: #8F3B17; fill: #8F3B17;' />\n",
+"<circle cx='241.70' cy='239.00' r='2.52' style='stroke-width: 0.77; stroke: #1E3A5F; fill: #1E3A5F;' />\n<circle cx='363.38' cy='202.15' r='2.52' style='stroke-w",
+"",
+256
+],
+[
+"stroke-width: 0.77; stroke: #1E3A5F; fill: #1E3A5F;' />\n<circle cx='485.06' cy='173.15' r='2.52' style='stroke-width: 0.77; stroke: #1E3A5F; fill: #1E3A5F;' />\n",
+"<circle cx='241.70' cy='244.13' r='2.52' style='stroke-width: 0.77; stroke: #3D7F86; fill: #3D7F86;' />\n<circle cx='363.38' cy='213.93' r='2.52' style='stroke-w",
+"",
+256
+],
+[
+"stroke-width: 0.77; stroke: #3D7F86; fill: #3D7F86;' />\n<circle cx='485.06' cy='189.46' r='2.52' style='stroke-width: 0.77; stroke: #3D7F86; fill: #3D7F86;' />\n",
+"<circle cx='241.70' cy='232.65' r='2.52' style='stroke-width: 0.77; stroke: #5B8A5A; fill: #5B8A5A;' />\n<circle cx='363.38' cy='212.72' r='2.52' style='stroke-w",
+"",
+256
+]
+]
+},
+"text_edits": [
+[
+" few years only and are a lower bound.</strong> Weighted inpatient claims with death as the discharge status; the shaded year is incomplete in the cohort file. ",
+"Companion: <a href=\"#tbl-mort-inhosp\" class=\"quarto-xref\">Table 44</a>. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024.\n</figcaptio",
+"The years 2015 to 2018 rest on fewer than 10 sampled deaths each and are shown as n&lt;10. ",
+128
+],
+[
+"le the share ever admitted is 54.0% in Java and ",
+" (<a href=\"#fig-equity-island\" class=\"quarto-xre",
+"62.3% in Sulawesi",
+128
+],
+[
+"ghted patients by diabetes subgroup and age band",
+"\n</figcaption>\n<div aria-describedby=\"tbl-sub-ag",
+". Counts under 10 are shown as &lt;10 and values derived from them as n&lt;10; a further cell is withheld where it would reveal one.",
+128
+],
+[
+": right;\">0</td>\n<td style=\"text-align: right;\">",
+"</td>\n<td style=\"text-align: right;\">472</td>\n</",
+"n&lt;10</td>\n<td style=\"text-align: right;\">withheld",
+128
+],
+[
+"\">Figure 10</a>: patients by island of residence",
+"\n</figcaption>\n<div aria-describedby=\"tbl-geo-is",
+". Counts under 10 are shown as &lt;10 and values derived from them as n&lt;10; a further cell is withheld where it would reveal one.",
+128
+],
+[
+"aluku-Papua</td>\n<td style=\"text-align: right;\">",
+"</td>\n<td style=\"text-align: right;\">0.9</td>\n</",
+"withheld</td>\n<td style=\"text-align: right;\">withheld",
+128
+],
+[
+"e twelve provinces with the lowest service rates",
+"\n</figcaption>\n<div aria-describedby=\"tbl-desert",
+". Counts under 10 are shown as &lt;10 and values derived from them as n&lt;10; a further cell is withheld where it would reveal one.",
+128
+],
+[
+"5.6</td>\n</tr>\n<tr class=\"even\">\n<td style=\"text-align: left;\">Maluku Utara</td>\n<td style=\"text-align: left;\">Maluku-Papua</td>\n<td style=\"text-align: right;\">",
+"</td>\n<td style=\"text-align: right;\">1,488,865</td>\n<td style=\"text-align: right;\">1.8</td>\n<td style=\"text-align: right;\">5.4</td>\n</tr>\n<tr class=\"odd\">\n<td s",
+"withheld",
+128
+],
+[
+"ents with each complication by diabetes subgroup",
+"\n</figcaption>\n<div aria-describedby=\"tbl-comp-s",
+". Counts under 10 are shown as &lt;10 and values derived from them as n&lt;10; a further cell is withheld where it would reveal one.",
+128
+],
+[
+"right;\">3.7</td>\n<td style=\"text-align: right;\">",
+"</td>\n<td style=\"text-align: right;\">1.0</td>\n</",
+"n&lt;10",
+128
+],
+[
+"tients with each comorbid condition by age group",
+"\n</figcaption>\n<div aria-describedby=\"tbl-com-ag",
+". Counts under 10 are shown as &lt;10 and values derived from them as n&lt;10; a further cell is withheld where it would reveal one.",
+128
+],
+[
+"ypertension</td>\n<td style=\"text-align: right;\">",
+"</td>\n<td style=\"text-align: right;\">36.6</td>\n<",
+"n&lt;10",
+128
+],
+[
+"art disease</td>\n<td style=\"text-align: right;\">",
+"</td>\n<td style=\"text-align: right;\">7.0</td>\n<t",
+"n&lt;10",
+128
+],
+[
+"art failure</td>\n<td style=\"text-align: right;\">",
+"</td>\n<td style=\"text-align: right;\">5.3</td>\n<t",
+"n&lt;10",
+128
+],
+[
+"ney disease</td>\n<td style=\"text-align: right;\">",
+"</td>\n<td style=\"text-align: right;\">9.1</td>\n<t",
+"n&lt;10",
+128
+]
+]
+}

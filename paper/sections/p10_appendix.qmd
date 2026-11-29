@@ -1,0 +1,335 @@
+# Appendix {.unnumbered}
+
+## A.1 Companion tables of the figures {#sec-appendix-companions .unnumbered}
+
+Each table lists the values from a Results figure so readers can use the values without the chart.
+
+**Treatment gap, three-bar presentation.** The figure shows the same cascade for adults with diabetes as @fig-cascade-ski, in three bars (@fig-gap).
+
+```{r}
+#| label: fig-gap
+#| fig-cap: "**The same cascade drawn with three bars.** Share of adults with measured diabetes, diagnosed by a physician and served by JKN in 2024. Companion: @tbl-gap. Source: Indonesia Health Survey 2023 (Ministry of Health); BPJS Kesehatan Sample Data, regular sample, 2024."
+#| fig-width: 8
+#| fig-height: 3.4
+f_gap()
+```
+
+```{r}
+#| label: tbl-strata
+#| tbl-cap: "Companion of @fig-strata: patients by diabetes subgroup"
+t_strata()
+```
+
+```{r}
+#| label: tbl-sub-age
+#| tbl-cap: "Companion of @fig-sub-age: weighted patients by diabetes subgroup and age band"
+t_sub_age()
+```
+
+```{r}
+#| label: tbl-pyramid
+#| tbl-cap: "Companion of @fig-pyramid: weighted patients by age band and sex"
+t_pyramid()
+```
+
+```{r}
+#| label: tbl-geo-island
+#| tbl-cap: "Companion of @fig-geo-island: patients by island of residence"
+t_geo_island()
+```
+
+```{r}
+#| label: tbl-geo-prov
+#| tbl-cap: "Companion of @fig-geo-prov: patients in the fifteen provinces with the most patients"
+t_geo_prov()
+```
+
+```{r}
+#| label: tbl-stable
+#| tbl-cap: "Companion of @fig-stable: all patients and the stable subcohort"
+t_stable()
+```
+
+```{r}
+#| label: tbl-reg-trend
+#| tbl-cap: "Companion of @fig-reg-trend: weighted patients with a diabetes hospital claim per year, regular sample"
+t_reg_trend()
+```
+
+```{r}
+#| label: tbl-fktp-year
+#| tbl-cap: "Companion of @fig-fktp-year: patients seen in primary care per year, regular sample"
+t_fktp_year()
+```
+
+```{r}
+#| label: tbl-continuity
+#| tbl-cap: "Companion of @fig-continuity: patients by the number of calendar years with a claim"
+t_continuity()
+```
+
+```{r}
+#| label: tbl-cont-comp
+#| tbl-cap: "Companion of @fig-cont-comp: complications, admission and cost by the number of calendar years with a claim"
+t_cont_comp()
+```
+
+```{r}
+#| label: tbl-coverage
+#| tbl-cap: "Companion of @fig-coverage: patients by level of care recorded, regular sample"
+t_coverage()
+```
+
+```{r}
+#| label: tbl-dxmix
+#| tbl-cap: "Companion of @fig-dxmix: visits at primary care by ICD-10 code, regular sample"
+t_dxmix()
+```
+
+```{r}
+#| label: tbl-util-year
+#| tbl-cap: "Companion of @fig-util-year: weighted hospital claims by year and setting"
+t_util_year()
+```
+
+```{r}
+#| label: tbl-los
+#| tbl-cap: "Companion of @fig-los: length of stay of inpatient claims by subgroup"
+t_los()
+```
+
+```{r}
+#| label: tbl-severity
+#| tbl-cap: "Companion of @fig-severity: inpatient claims by severity level"
+t_severity()
+```
+
+```{r}
+#| label: tbl-inp-dx
+#| tbl-cap: "Companion of @fig-inp-dx: the twelve most frequent diagnoses of inpatient claims"
+t_inp_dx()
+```
+
+```{r}
+#| label: tbl-cost-sub
+#| tbl-cap: "Companion of @fig-cost-sub: spending by subgroup and setting"
+t_cost_sub()
+```
+
+```{r}
+#| label: tbl-mean-cost
+#| tbl-cap: "Companion of @fig-mean-cost: mean verified amount per claim by subgroup and setting"
+t_mean_cost()
+```
+
+```{r}
+#| label: tbl-ref-gate
+#| tbl-cap: "Companion of @fig-ref-gate: hospital claims with a referral number by year and setting"
+t_ref_gate()
+```
+
+```{r}
+#| label: tbl-ref-type
+#| tbl-cap: "Companion of @fig-ref-type: hospital claims by type of the referring facility"
+t_ref_type()
+```
+
+```{r}
+#| label: tbl-ref-geo
+#| tbl-cap: "Companion of @fig-ref-geo: position of the serving hospital against the referrer"
+t_ref_geo()
+```
+
+```{r}
+#| label: tbl-resfac
+#| tbl-cap: "Companion of @fig-resfac: position of the serving hospital against the district of residence"
+t_resfac()
+```
+
+```{r}
+#| label: tbl-outdistrict
+#| tbl-cap: "Companion of @fig-outdistrict: hospital claims served in another province, by island of residence"
+t_outdistrict()
+```
+
+```{r}
+#| label: tbl-deserts
+#| tbl-cap: "Companion of @fig-deserts: the twelve provinces with the lowest service rates"
+t_deserts()
+```
+
+```{r}
+#| label: tbl-complications
+#| tbl-cap: "Companion of @fig-complications: patients with each complication"
+t_complications()
+```
+
+```{r}
+#| label: tbl-comp-count
+#| tbl-cap: "Companion of @fig-comp-count: patients by the number of complications"
+t_comp_count()
+```
+
+```{r}
+#| label: tbl-comp-age
+#| tbl-cap: "Companion of @fig-comp-age: share of patients with each complication by age group"
+t_comp_age()
+```
+
+```{r}
+#| label: tbl-comp-sub
+#| tbl-cap: "Companion of @fig-comp-sub: share of patients with each complication by diabetes subgroup"
+t_comp_sub()
+```
+
+```{r}
+#| label: tbl-mort-inhosp
+#| tbl-cap: "Companion of @fig-mort-inhosp: inpatient claims with death as the discharge status, by year"
+t_mort_inhosp()
+```
+
+```{r}
+#| label: tbl-acsc-rate
+#| tbl-cap: "Companion of @fig-acsc-rate: admissions with diabetes as the admission diagnosis per 100,000 members, by year"
+t_acsc_rate()
+```
+
+```{r}
+#| label: tbl-amput
+#| tbl-cap: "Companion of @fig-amput: claims in an amputation group and with a peripheral circulatory complication"
+t_amput()
+```
+
+```{r}
+#| label: tbl-comorbid
+#| tbl-cap: "Companion of @fig-comorbid: patients with each comorbid condition"
+t_comorbid()
+```
+
+```{r}
+#| label: tbl-com-age
+#| tbl-cap: "Companion of @fig-com-age: share of patients with each comorbid condition by age group"
+t_com_age()
+```
+
+```{r}
+#| label: tbl-com-sub
+#| tbl-cap: "Companion of @fig-com-sub: share of patients with each comorbid condition by diabetes subgroup"
+t_com_sub()
+```
+
+```{r}
+#| label: tbl-cbg
+#| tbl-cap: "Companion of @fig-cbg: spending by INA-CBG group"
+t_cbg()
+```
+
+```{r}
+#| label: tbl-pareto
+#| tbl-cap: "Companion of @fig-pareto: concentration of spending"
+t_pareto()
+```
+
+```{r}
+#| label: tbl-cost-by-comp
+#| tbl-cap: "Companion of @fig-cost-by-comp: cost per patient by the number of complications"
+t_cost_by_comp()
+```
+
+```{r}
+#| label: tbl-cost-percapita
+#| tbl-cap: "Companion of @fig-cost-percapita: cost per patient by age group and membership segment"
+t_cost_percapita()
+```
+
+```{r}
+#| label: tbl-equity-seg
+#| tbl-cap: "Companion of @fig-equity-seg: use and cost by membership segment"
+t_equity_seg()
+```
+
+```{r}
+#| label: tbl-equity-island
+#| tbl-cap: "Companion of @fig-equity-island: use and cost by island"
+t_equity_island()
+```
+
+```{r}
+#| label: tbl-repr
+#| tbl-cap: "Companion of @fig-repr: representation index of the twelve categories furthest from parity"
+t_repr()
+```
+
+```{r}
+#| label: tbl-gap
+#| tbl-cap: "Companion of @fig-gap: adults with measured diabetes, diagnosed and served"
+t_gap()
+```
+
+
+## A.2 Detail tables {#sec-appendix-detail .unnumbered}
+
+**Billed and verified amounts.** The verified amount differs from the billed amount by `r N$cost_diff_pct$text` across all cohort years combined, so the choice leaves the conclusions unchanged (@tbl-billed-verified).
+
+```{r}
+#| label: tbl-billed-verified
+#| tbl-cap: "Hospital spending of the cohort on the billed and on the verified amount, by year"
+t_billed_verified()
+```
+
+*Note.* Only claims with amounts above zero are included, weighted by claim weight. *Source:* BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024.
+
+**Sensitivity of the wider scope.** Coverage by level of care and hospital spending in the regular sample use a wider case definition than the trend (@tbl-case-scope). Under the narrower trend definition, the number of patients with hospital claims only falls and the 2024 national projection of hospital spending is lower, because the excluded claims have a higher mean amount, an admission diagnosis of another disease and a diabetes code in a later diagnosis field (@tbl-sensitivity).
+
+```{r}
+#| label: tbl-sensitivity
+#| tbl-cap: "Coverage by level of care and hospital spending in 2024 under two case definitions"
+t_sensitivity()
+```
+
+*Note.* Regular sample. The first column uses the wider case definition from the coverage and spending exhibits, and the second uses the trend definition. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+## A.3 Where the exhibits of the earlier edition went {#sec-appendix-map .unnumbered}
+
+Every table and figure of the earlier edition is kept (@tbl-exhibit-map).
+
+```{r}
+#| label: tbl-exhibit-map
+#| tbl-cap: "Exhibits of the earlier edition and their place in this paper"
+t_exhibit_map()
+```
+
+{{< include sections/s_codemap.qmd >}}
+
+## A.5 Revision history {#sec-appendix-revision .unnumbered}
+
+**Edition 3 changes the structure and the text of the analysis and corrects five computations; every other number is unchanged.** @tbl-editions lists the editions and @tbl-corrections lists each changed number, the earlier value against the new value.
+
+```{r}
+#| label: tbl-editions
+#| tbl-cap: "Revision history"
+t_editions()
+```
+
+```{r}
+#| label: tbl-corrections
+#| tbl-cap: "Numbers changed in this edition, earlier edition against this paper"
+t_corrections()
+```
+
+*Note.* The principal diagnosis of the trend is the first filled of four diagnosis fields (@sec-data-cohort). The earlier edition counted visits as patients in primary care, so each patient counted once for each claim. The earlier edition assigned the unknown province to Maluku-Papua in the general population and in the out-of-province exhibit. The earlier text gave the mean amount per claim as the simple mean of the means of the groups; the paper weights each group by the number of claims. *Source:* this study.
+
+Four further changes concern the percentages of four tables and three labels. The tables of complications by age and by subgroup and of comorbidity by age and by subgroup labelled as a share of patients a figure equal to 100 times the number of sample patients with the condition; the paper prints the weighted share of patients. The label of the claims with a diabetes code only in the secondary diagnosis, printed as total or other, is now diabetes in a secondary diagnosis only. The label of the peripheral circulatory complication, printed as circulatory or peripheral vascular disease, is now peripheral circulatory complication. The source of the measured prevalence of 11.7%, printed in the treatment gap table as the diabetes atlas of the International Diabetes Federation, is the Indonesia Health Survey 2023, as in the cascade table.
+
+
+## A.6 Corrections: objects rebuilt from the definition {#sec-appendix-objects .unnumbered}
+
+**Objects rebuilt from the definition.** The bundle of the earlier engine held 57 objects; the bundle kept with the analysis holds 40, and the code of the other 24 is lost. Each object was rebuilt from the definition printed with the exhibit and from the reference definitions of the thematic reports, and the rebuilt values were compared with the values printed in the edition of 29 August 2026 (@tbl-objects-rebuilt). Every compared value is equal to the printed value. The age-standardised ratio (Table I.7 of the earlier edition) cannot be rebuilt, because the standard population is not in the analysis folder, and is carried as printed.
+
+```{r}
+#| label: tbl-objects-rebuilt
+#| tbl-cap: "Rebuilt objects compared with the values printed in the earlier edition"
+t_objects_rebuilt()
+```
+
+*Note.* The comparison runs on the objects under the definitions of the earlier edition (the parity run described in the analysis folder). *Source:* this study.

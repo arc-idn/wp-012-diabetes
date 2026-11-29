@@ -1,0 +1,64 @@
+# Data {#sec-data}
+
+## Source and sample design {#sec-data-source}
+
+**The analysis uses two samples from the BPJS Kesehatan Sample Data, each for questions suited to the sample design.** Each sample covers 2015 to 2024 and has one member file, one hospital claims file (FKRTL) and one primary care claims file (FKTP). The first sample, the thematic cohort for diabetes, contains `r N$n_members$text` sampled members from an enriched draw around a seed year. The thematic cohort includes many patients with long histories and suits analysis of care depth (complications, comorbidity, cost, severity and equity). National trends are outside the scope of the thematic cohort. The second sample is the regular sample, a one per cent household sample of all members. The regular sample supports analysis of the annual trend, the served rate and primary care records, and comparison with the general JKN population. Each sample record carries a weight (field PSTV15) to project the sample to all JKN members. Weighted figures describe the population served by the scheme, never a count of cases in the sample. Tables show the sample count beside the weighted count wherever both matter. The raw BPJS Kesehatan Sample Data records were used to rebuild the cohort, clean every claim and compute every table.
+
+## Cohort and case definition {#sec-data-cohort}
+
+**The cohort holds `r N$n_cohort$text` patients, each defined as a cohort member with at least one hospital claim carrying a diabetes code.** A hospital claim counts as a diabetes claim when the admission diagnosis (field FKL15A) starts with an E10 to E14 code from the International Classification of Diseases, tenth revision (ICD-10). A claim also counts when the list of secondary diagnoses (field SDX) contains an E10 to E14 code. Eligible claims have a service year from 2015 to 2024. The analysis excludes the file's claims from 2025. The cohort holds `r N$n_inp_pts$text` patients with at least one inpatient admission (@tbl-cohort).
+
+```{r}
+#| label: tbl-cohort
+#| tbl-cap: "From the members of the thematic cohort to the analysis cohort"
+t_cohort()
+```
+
+*Note.* Raw sample numbers. *Source:* BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024.
+
+The admission diagnosis determines the claim subgroup by code, with E10 (labelled insulin-dependent diabetes), E11 (labelled non-insulin-dependent diabetes), E12 (malnutrition-related diabetes) and E13 or E14 (other specified or unspecified diabetes). A patient takes the lowest rank among the subgroups of the patient's claims. A claim with a diabetes code only in the secondary list has no subgroup. A patient with only such claims falls into the subgroup of other or unspecified diabetes. Patient characteristics (sex, birth date, membership segment, ward class, province and district) come from the latest member record with a birth date. Age is the service year minus the birth year.
+
+The analysis flags complications when a code appears in a diabetes claim's admission diagnosis, an entry in the secondary list or the detailed diagnosis field (FKL16). The complications are nephropathy (E1x.2), retinopathy (E1x.3), neuropathy (E1x.4), peripheral circulatory complications (E1x.5), ketoacidosis (E1x.1) and coma (E1x.0). The analysis counts chronic kidney disease (N18) alongside the diabetes complications. For comorbid conditions, the same rule covers hypertension (I10-I15), ischaemic heart disease (I20-I25), heart failure (I50), stroke (I60-I69) and kidney disease (N17-N19). The groups follow the coding algorithm of @quan2005. At least one claim per patient in the cohort is searched for the codes. The shares of complications and comorbid conditions therefore use all patients as the denominator.
+
+The trend uses the regular sample with one change to the case definition. In the regular sample, the admission diagnosis is empty in all hospital claims from 2015 and 2016 and in some from 2017 and 2018. The principal diagnosis therefore comes from the first filled field among the admission diagnosis, the detailed diagnosis (FKL16) and the two principal diagnosis fields (FKL17A and FKL18), following the convention of the JKN thematic reports. A regular-sample claim is a diabetes claim when the principal diagnosis or the list of secondary diagnoses holds an E10 to E14 code. Counting the admission diagnosis alone gives lower rates for 2015 to 2018 (@sec-results-rq1).
+
+## Definitions and measures {#sec-data-measures}
+
+**Each measure has one definition specifying the denominator and weight.** The results use the measures in @tbl-measures.
+
+```{r}
+#| label: tbl-measures
+#| tbl-cap: "Measures, definitions and denominators"
+tab(data.frame(
+  Measure = c("Patients served", "Served rate", "Coverage by level of care", "Referral gate", "Avoidable admission", "Readmission", "Amputation group", "Mean visits, mean cost", "Cost", "Representation index", "Served rate by segment", "Concentration index"),
+  Definition = c(
+    "Unique patients with at least one diabetes claim in the year; weight of the patient is the largest weight among the claims.",
+    "Weighted patients served in the regular sample per 100,000 JKN members of the year (annual membership of the scheme as published by the agency and the national social security council).",
+    "Unique patients of the regular sample with a primary care visit coded E10-E14, a hospital claim, or both, in any year.",
+    "Share of hospital claims that carry a referral number from primary care (field FKP02), for the years in which the field is filled.",
+    "Inpatient claims with a diabetes code as the admission diagnosis, as a share of all inpatient claims of cohort members, and per 100,000 members.",
+    "An inpatient claim followed by a further inpatient claim of the same patient that starts after the discharge date and within 30 days.",
+    "Inpatient claims in an INA-CBG group named as an amputation; reported beside the claims with a peripheral circulatory complication, which are a different measure.",
+    "Mean of the claims of a patient over the years (visits) and the verified amounts paid to the patient (cost), weighted by the patient weight.",
+    "The verified amount paid by BPJS Kesehatan (field FKL48) for claims with an amount above zero, weighted by the claim weight.",
+    "Share of the patients in a category divided by the share of the same category among all JKN members of the regular sample.",
+    "Weighted patients of a segment divided by the weighted members of the same segment in the regular sample.",
+    "Kakwani index of a patient-level outcome with the membership segment as the rank, ordered from the subsidised poor to the non-workers."),
+  check.names = FALSE))
+```
+
+*Note.* Field names follow the BPJS Kesehatan Sample Data. *Source:* this study.
+
+## What the data checks found {#sec-data-checks}
+
+**Six features of the data limit what the claims can show, and the analysis reports each limit where relevant.** First, the hospital file of the thematic cohort records only `r N$n_claims2023$text` diabetes claims for 2023, compared with `r N$n_claims2022$text` in 2022 and `r N$n_claims2024$text` in 2024. The gap is already present in the sample file as supplied, so it comes from the draw of the cohort, not from the analysis. The cohort exhibits for 2023 are marked as incomplete. Second, the referral number is filled only from 2018 to 2023, so the analysis cannot trace the referral gate in other years. Third, the admission diagnosis is empty in the regular sample in 2015 and 2016, prompting the change to the principal diagnosis described above. Fourth, the analysis assigns diabetes type from the code entered by the facility. `r N$t1_share$text` of the patients carry the code for insulin-dependent diabetes, far above the share of type 1 diabetes expected among adults, so the subgroup shares are indicative. Fifth, the member file's year of death field records `r N$mort_crude$text` of the patients as dead. The recorded share is a lower bound because deaths after membership ends are not recorded. Discharge status records deaths in hospital only in some years. Sixth, the claims contain no laboratory values.
+
+Arithmetic checks of the analysis results (@tbl-validator) found no inconsistency. The strata add up to the cohort, weighted counts are never below sample counts, and the column shares of the characteristics table add up to 100%. Cumulative shares of spending stay between 0% and 100% and rise with the share of patients.
+
+```{r}
+#| label: tbl-validator
+#| tbl-cap: "Arithmetic checks on the objects of the analysis"
+t_validator()
+```
+
+*Note.* Status OK means the observed value meets the expectation. *Source:* this study.

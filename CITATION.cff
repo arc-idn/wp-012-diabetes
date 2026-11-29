@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this paper, its code or its tables, please cite the working paper as below."
+type: software
+title: "Diabetes mellitus in Indonesia’s National Health Insurance, 2015-2024"
+version: "1"
+date-released: 2026-11-29
+url: "https://arcinstitute.or.id/working-papers/12/"
+repository-code: "https://github.com/arc-idn/wp-012-diabetes"
+license:
+  - CC-BY-4.0
+  - MIT
+authors:
+  - name: "ARC Research Center, Non-Communicable Diseases"
+abstract: "The Indonesia Health Survey of 2023 measured diabetes in 11.7% of the population by a blood glucose test. In the survey, 2.2% of people aged 15 years and older reported a diagnosis by a physician. The national health insurance scheme, Jaminan Kesehatan Nasional (JKN), pays for most diabetes care, but little is known from JKN claims about the number and profile of patients served, the care pathway and duration of care, complications reaching hospital, care costs or differences in access between members. The analysis described diabetes in JKN claims from 2015 to 2024 and addressed six research questions on the size and trend of the served population, patient profile, care pathway, continuity, complications and outcomes, cost, and inequality."
+keywords:
+  - "JKN Services"
+  - "diabetes mellitus"
+  - "treatment cascade"
+  - "complications"
+  - "JKN claims"
+  - "equity"
+  - "comorbidity"
+preferred-citation:
+  type: report
+  title: "Diabetes mellitus in Indonesia’s National Health Insurance, 2015-2024"
+  authors:
+    - name: "ARC Research Center, Non-Communicable Diseases"
+  institution:
+    name: "ARC Institute"
+  collection-title: "ARC Working Papers"
+  number: "12"
+  volume: 1
+  issue: "2"
+  version: "1"
+  year: 2026
+  month: 11
+  date-published: 2026-11-29
+  url: "https://arcinstitute.or.id/working-papers/12/"
+  license: CC-BY-4.0

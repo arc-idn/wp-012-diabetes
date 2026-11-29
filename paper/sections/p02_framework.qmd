@@ -1,0 +1,39 @@
+# Conceptual framework and hypotheses {#sec-framework}
+
+## The pathway of a person with diabetes in claims
+
+**Claims record four steps in the care pathway for a person with diabetes. The framework sets an expectation for each step.** A person with diabetes first meets the scheme in primary care. A Puskesmas or primary clinic (*fasilitas kesehatan tingkat pertama*, FKTP) receives a capitation payment and runs the chronic disease programme *Prolanis* [@pratama2026]. A referral then directs the patient to a hospital or other referral facility (*fasilitas kesehatan rujukan tingkat lanjut*, FKRTL). The INA-CBG case-based tariff pays for care at the referral facility. Hospital care includes outpatient clinic visits and inpatient admissions. Admissions follow complications. Outcomes appear over the years as continued claims, complications, readmission, death in hospital and cost. @fig-framework shows the steps, the corresponding hypotheses and the part of the disease outside the claims.
+
+```{r}
+#| label: fig-framework
+#| fig-cap: "**The pathway of care for diabetes in JKN: four steps are recorded in claims and the rest is not.** Conceptual diagram, not an estimated model. Upper row: the steps of the pathway with the hypotheses of @tbl-hypotheses that concern the step. Middle row: what the claims record at the step. Dashed box: what no claim records. Source: this study."
+#| fig-width: 8
+#| fig-height: 4.6
+f_framework()
+```
+
+## Hypotheses
+
+**Five hypotheses specify in advance what claims should show if the pathway works as the programme intends.** The hypotheses followed earlier descriptions of the same data. The analysis tests the hypotheses by description only. The paper does not claim prior registration of the hypotheses. Each hypothesis names the relevant exhibits. The Discussion reviews evidence for each hypothesis (@sec-discussion-hyp).
+
+```{r}
+#| label: tbl-hypotheses
+#| tbl-cap: "Hypotheses, the expectation in claims and the evidence the claims cannot supply"
+tab(data.frame(
+  Hypothesis = c("H1 Served population", "H2 Primary care as the entry", "H3 Hospital care follows complications", "H4 Concentrated cost", "H5 Unequal access"),
+  Expectation = c(
+    "The number served rises with the years of the scheme and stays far below the measured prevalence in the community.",
+    "Most patients have a primary care visit, hospital outpatient care follows a referral, and admissions reach the hospital directly.",
+    "Complications and admissions accumulate with the years in care and with age, and a share of admissions is avoidable.",
+    "A small share of patients, those with complications and admissions, accounts for a large share of the spending.",
+    "Service use and cost differ by membership segment and region, with fewer patients served per member among the subsidised poor and in the east."),
+  `Evidence missing from claims` = c(
+    "Undiagnosed people and people outside the scheme.",
+    "Referrals at facilities that do not report the referral number; emergency access.",
+    "Glycaemic control, medicines dispensed and care outside the scheme.",
+    "Costs paid by patients and indirect costs.",
+    "Household wealth: the membership segment is the only proxy."),
+  check.names = FALSE))
+```
+
+*Note.* Hypotheses are discussed in @sec-discussion-hyp. *Source:* this study.

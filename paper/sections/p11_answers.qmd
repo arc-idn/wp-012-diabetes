@@ -1,0 +1,13 @@
+# Answers to the research questions {#sec-answers}
+
+**RQ1, size and trend.** JKN served `r N$reg24$text` patients with a diabetes hospital claim in 2024, at `r N$rate24$text` per 100,000 members, `r N$rate_fold$text` times the 2015 rate. The rate's rise paused in 2020 and 2021. The served share of adults is `r N$served_adult$text` of adult members, far below the diagnosed share of `r N$ski_diag$text` and measured prevalence of `r N$ski_meas$text`.
+
+**RQ2, profile.** Among patients, `r N$age60_pat$text` are aged 60 years or more, `r N$fem_pat$text` are women, `r N$java_pat$text` live in Java and `r N$pbpu_pat$text` are self-paying members, with type 2 diabetes the largest subgroup (`r N$t2_share$text`). Non-workers are over-represented `r N$ri_bp$text` times.
+
+**RQ3, pathway.** Seven in ten patients contact primary care and three in ten appear in hospital claims only; outpatient hospital claims pass through the referral gate (`r N$gate_out19$text` in 2019) and admissions do not; `r N$res_same$text` of the hospital claims are served in the district of residence.
+
+**RQ4, continuity, complications and outcomes.** One in five patients has claims in only one year. Among patients, `r N$no_comp$text` have no recorded complication, and the most frequent complications are neuropathy (`r N$comp_neuro$text`), peripheral circulatory complications (`r N$comp_pvd$text`) and nephropathy (`r N$comp_nephro$text`). Hypertension is recorded for `r N$com_ht$text` of patients. Diabetes is the admission diagnosis in `r N$acsc_pct$text` of cohort members' admissions, and `r N$readmit$text` of inpatient claims are followed by readmission within 30 days.
+
+**RQ5, cost.** In the regular sample projection, 2024 hospital claims for diabetes cost IDR `r N$cost24_tril$text` trillion. An inpatient claim costs `r N$inp_mult$text` times an outpatient claim, the costliest 10% of patients account for `r N$par_10_share$text` of spending, and a patient with two or more complications costs `r N$cbc_mult$text` times a patient with none.
+
+**RQ6, inequality.** Per member of the segment, self-paying members are served `r N$icl_ratio$text` times as often as subsidised members. Maluku-Papua accounts for `r N$mp_pat$text` of patients versus `r N$mp_gen$text` of members, while use and cost per patient in care differ little by segment (concentration index `r N$ci_visits$text` for visits).

@@ -1,0 +1,585 @@
+# Results {#sec-results}
+
+## RQ1: How many people with diabetes does JKN serve, and how has the number changed? {#sec-results-rq1}
+
+### Patients served per year {#sec-rq1-trend}
+
+**JKN served `r N$reg24$text` patients with a diabetes hospital claim in 2024, or `r N$rate24$text` per 100,000 members. The number was `r N$reg_fold$text` times and the rate `r N$rate_fold$text` times the 2015 level.** The regular sample's design supports national figures. The regular sample counts `r N$reg15$text` weighted patients in 2015 and `r N$reg24$text` in 2024, while the rate per 100,000 members rises from `r N$rate15$text` to `r N$rate24$text` (@tbl-served-rate, @fig-served-rate). The rate grew more slowly than the patient count because JKN membership rose from `r N$jkn15$text` million to `r N$jkn24$text` million.
+
+```{r}
+#| label: tbl-served-rate
+#| tbl-cap: "Patients served and served rate per 100,000 JKN members, regular sample, 2015-2024"
+t_served_rate()
+```
+
+*Note.* Weighted and sample counts of patients with a diabetes hospital claim. The principal diagnosis columns count patients with diabetes as the principal diagnosis on a claim. Rates use approximate annual JKN membership as the denominator. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: fig-served-rate
+#| fig-cap: "**The served rate rose from 2015, paused in 2020 and 2021 and reached its highest level in 2024.** Bars: patients with a diabetes code in the principal or the secondary diagnosis per 100,000 JKN members. Line: patients with diabetes as the principal diagnosis only. Companion: @tbl-served-rate. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5
+f_served_rate()
+```
+
+**The rise was not steady: the rate fell from `r N$rate19$text` in 2019 to `r N$rate20$text` in 2020 and `r N$rate21$text` in 2021, before climbing to 2024.** The pause agrees with reported reductions in diabetes diagnoses and monitoring in the United Kingdom in the first pandemic year [@carr2021]. The claims cannot distinguish fewer contacts from fewer claim submissions. Restricting the count to the principal diagnosis gives a lower, steadier rate. The rate for patients with diabetes as the principal diagnosis was `r N$prim15$text` in 2015 and `r N$prim24$text` in 2024, or `r N$prim_share24$text` of the main rate in 2024. The gap between the lines reflects diabetes recorded only in a secondary diagnosis on claims for other illnesses.
+
+The rates from 2015 to 2018 are higher than rates based on the admission diagnosis alone. The admission diagnosis field is empty in 2015 and 2016. Using only the admission diagnosis would give a 2015 rate of `r N$old_rate15$text`, compared with `r N$rate15$text` here.
+
+```{r}
+#| label: fig-reg-trend
+#| fig-cap: "**The number of weighted patients with a diabetes hospital claim rose in every year except 2020.** Weighted patients per year in the regular sample. Companion: @tbl-reg-trend. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5
+f_reg_trend()
+```
+
+### Diabetes subgroups and the cohort {#sec-rq1-subgroups}
+
+**Type 2 diabetes is the largest subgroup, with `r N$t2_share$text` of the `r N$w_total$text` million weighted patients in the cohort, but `r N$t1_share$text` carry the code of insulin-dependent diabetes. The subgroup shares describe coding practice more than disease type.** Other or unspecified diabetes accounts for `r N$oth_share$text` of patients, and malnutrition-related diabetes for `r N$e12_share$text` (@fig-strata). The share coded as insulin-dependent is high for a population with `r N$age60_pat$text` aged 60 years or more. Patients with the insulin-dependent code have more complications than patients with other codes (@sec-rq4-complications), so the code probably marks insulin treatment and long disease duration as well as disease type.
+
+```{r}
+#| label: fig-strata
+#| fig-cap: "**Type 2 diabetes is the largest subgroup, and insulin-dependent diabetes is a large second.** Weighted patients by diabetes subgroup, with the share of all patients. Companion: @tbl-strata. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5
+f_strata()
+```
+
+**Patients observed over many years carry more recorded complications than the whole cohort, so the cohort understates the complication burden of patients followed for years.** The stable subcohort includes `r N$n_stable$text` patients with claims from 2019 or earlier to 2022 or later. Shares in the stable subcohort and whole cohort are, respectively, `r N$stab_nephro$text` and `r N$all_nephro$text` for nephropathy, `r N$stab_neuro$text` and `r N$all_neuro$text` for neuropathy, and `r N$stab_ht$text` and `r N$all_ht$text` for hypertension (@fig-stable). Longer observation allows more codes to accumulate, while the enriched cohort draw adds patients with a single year of claims.
+
+```{r}
+#| label: fig-stable
+#| fig-cap: "**The stable subcohort has more complications and comorbidity than the whole cohort.** Weighted share of patients with each condition: all patients and the stable subcohort (claims from 2019 or earlier to 2022 or later). Companion: @tbl-stable. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5
+f_stable()
+```
+
+### Served patients against the community prevalence {#sec-rq1-gap}
+
+**Claims reach a small share of adults with diabetes: `r N$ski_meas$text` of adults had measured diabetes in 2023, physicians had diagnosed `r N$ski_diag$text`, and JKN served `r N$served_mem$text` of scheme members.** The three steps fall by `r N$gap_pts$text` percentage points from measured prevalence to the served share (@fig-cascade-ski, @tbl-cascade-ski). The served share divides patients by all members, including children. Among members aged 18 years or more, the served share is about `r N$served_adult$text`, only `r N$served_vs_diag$text` of the diagnosed share. The three figures use different sources, age ranges and definitions of diabetes, so the comparison is indicative. A care cascade also needs a glycaemic control step, but claims cannot measure glycaemic control [@mannegoehler2019].
+
+```{r}
+#| label: tbl-cascade-ski
+#| tbl-cap: "Measured prevalence, diagnosis and service by JKN, adults, 2023 and 2024"
+t_cascade_ski()
+```
+
+*Note.* The first two steps use external figures from the Indonesia Health Survey 2023. The third step is the regular sample of 2024 divided by all JKN members. *Source:* Indonesia Health Survey 2023 (Ministry of Health); BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: fig-cascade-ski
+#| fig-cap: "**Few adults with diabetes appear in claims: the served share is a small fraction of the measured prevalence.** Share of adults at three steps: measured prevalence, diagnosed by a physician and served by JKN. Companion: @tbl-cascade-ski. Source: Indonesia Health Survey 2023 (Ministry of Health); BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 3.6
+f_cascade_ski()
+```
+
+## RQ2: Who are the patients? {#sec-results-rq2}
+
+### Characteristics of patients and of all JKN members {#sec-rq2-profile}
+
+**Compared with JKN members as a whole, patients are older, more often women, more often in higher ward classes and in Java, and far more often self-paying members or non-workers.** At ages 60 years or more, the shares are `r N$age60_pat$text` of patients and `r N$age60_gen$text` of members, versus `r N$age1839_pat$text` and `r N$age1839_gen$text` at ages 18 to 39 years (@tbl-characteristics). Women account for `r N$fem_pat$text` of patients and `r N$fem_gen$text` of members. Java accounts for `r N$java_pat$text` of patients and `r N$java_gen$text` of members, while Maluku-Papua accounts for `r N$mp_pat$text` and `r N$mp_gen$text`. Patient and member shares, respectively, are `r N$pbpu_pat$text` and `r N$pbpu_gen$text` for self-paying members, `r N$bp_pat$text` and `r N$bp_gen$text` for non-workers, and `r N$apbn_pat$text` and `r N$apbn_gen$text` for centrally subsidised members. Ward class I includes `r N$k1_pat$text` of patients and `r N$k1_gen$text` of members, while class III includes `r N$k3_pat$text` and `r N$k3_gen$text`.
+
+```{r}
+#| label: tbl-characteristics
+#| tbl-cap: "Characteristics of patients with diabetes and of all JKN members, column per cent"
+t_characteristics()
+```
+
+*Note.* Outpatient and inpatient are patients with at least one outpatient or inpatient claim; the columns of one characteristic add up to 100%. The general population column uses regular sample members. *Source:* BPJS Kesehatan Sample Data, thematic cohort for diabetes and regular sample, 2015-2024.
+
+**Departures from parity are largest for non-workers, who are over-represented `r N$ri_bp$text` times, and for the young, who are almost absent.** The representation index is `r N$ri_60$text` at ages 60 years or more and `r N$ri_pbpu$text` for self-paying members, versus `r N$ri_1839$text` at ages 18 to 39 and `r N$ri_apbn$text` for centrally subsidised members (@fig-repr). The claims describe diabetes among older adults who pay for or are entitled to separate coverage, while the subsidised poor and the young are under-represented. The over-representation of self-paying members and the under-representation of the subsidised poor agree with the hypothesis of unequal access (@sec-discussion-hyp).
+
+```{r}
+#| label: fig-repr
+#| fig-cap: "**Non-workers, people aged 60 years or more and self-paying members are over-represented among patients; the young and the centrally subsidised are under-represented.** Representation index of the twelve categories furthest from parity: share of patients divided by share of JKN members; the dashed line marks parity. Companion: @tbl-repr. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5.5
+f_repr()
+```
+
+**Patients are concentrated between 40 and 79 years of age, and women outnumber men in every age band.** Weighted patient counts peak at ages 50 to 59 (`r N$pyr_f50$text` women and `r N$pyr_m50$text` men) and 60 to 69 years (`r N$pyr_f60$text` women and `r N$pyr_m60$text` men) (@fig-pyramid). Type 2 diabetes is the largest subgroup in every age band (@fig-sub-age).
+
+```{r}
+#| label: fig-pyramid
+#| fig-cap: "**Women outnumber men in every age band, and the patients peak between 50 and 69 years.** Weighted patients by age band and sex. Companion: @tbl-pyramid. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5
+f_pyramid()
+```
+
+```{r}
+#| label: fig-sub-age
+#| fig-cap: "**Type 2 diabetes dominates in every age band from 40 years.** Weighted patients by age band and diabetes subgroup. Companion: @tbl-sub-age. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5
+f_sub_age()
+```
+
+### Where the patients live {#sec-rq2-geo}
+
+**Java holds `r N$java_pat$text` of patients, and the three most populous provinces of Java hold `r N$top3_java$text`.** East Java has `r N$prov1$text` of patients, Central Java `r N$prov2$text` and West Java `r N$prov3$text` (@fig-geo-island, @fig-geo-prov). The distribution follows the distribution of members and facilities more than the distribution of need: the share of Java among members (`r N$java_gen$text`) is lower than the share of Java among patients.
+
+```{r}
+#| label: fig-geo-island
+#| fig-cap: "**Java holds almost two thirds of the patients and Maluku-Papua less than one per cent.** Weighted patients by island of residence, with the share of all patients. Companion: @tbl-geo-island. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5
+f_geo_island()
+```
+
+```{r}
+#| label: fig-geo-prov
+#| fig-cap: "**Three provinces of Java hold close to half of the patients.** Weighted patients in the fifteen provinces with the most patients, coloured by island. Companion: @tbl-geo-prov. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024."
+#| fig-width: 8
+#| fig-height: 6
+f_geo_prov()
+```
+
+## RQ3: Where do the patients receive care? {#sec-results-rq3}
+
+### Primary care {#sec-rq3-primary}
+
+**The number of patients seen for diabetes in primary care grew faster than the number seen in hospital, from `r N$fktp15$text` weighted patients in 2015 to `r N$fktp24$text` in 2024, or `r N$fktp_fold$text` times.** Hospital patient numbers grew `r N$reg_fold$text` times over the same years (@fig-fktp-year). The primary care series counts each patient once per year. Type 2 diabetes dominates primary care coding, with E11 accounting for `r N$dx_e11$text` of `r N$dx_total$text` sample visits with a diabetes code, followed by E10 (`r N$dx_e10$text`) and E14 (`r N$dx_e14$text`) (@fig-dxmix).
+
+```{r}
+#| label: fig-fktp-year
+#| fig-cap: "**The number of patients seen in primary care grew faster than the number seen in hospital.** Weighted patients with a primary care visit coded E10-E14 per year, one weight per patient and year. Companion: @tbl-fktp-year. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5
+f_fktp_year()
+```
+
+```{r}
+#| label: fig-dxmix
+#| fig-cap: "**Almost four visits in five at primary care carry the code of type 2 diabetes.** Sample visits at primary care by three-character ICD-10 code. Companion: @tbl-dxmix. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 3.8
+f_dxmix()
+```
+
+**Seven in ten patients appear in primary care records, while three in ten appear only in hospital claims.** Among unique patients in the regular sample, `r N$cov_both$text` have both a primary care visit and a hospital claim, `r N$cov_fktp$text` have only a primary care visit and `r N$cov_fkrtl$text` have only a hospital claim (@fig-coverage). Patients with hospital claims only may have entered through emergency care, received a diagnosis in hospital or passed the first level without a recorded visit. The claims cannot identify the route. Records at both levels exist for little more than a third of patients, so continuity between primary care and hospital is documented for a minority.
+
+```{r}
+#| label: fig-coverage
+#| fig-cap: "**Seven in ten patients have a primary care record, and little more than a third have records at both levels.** Share of unique patients of the regular sample by level of care recorded; the sample count is in brackets. Companion: @tbl-coverage. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 3.6
+f_coverage()
+```
+
+### Hospital outpatient clinics and wards {#sec-rq3-hospital}
+
+**Outpatient clinics account for almost all hospital claims for diabetes: `r N$out_share24$text` of weighted claims in 2024.** Outpatient claims number `r N$out24$text`, versus `r N$inp24$text` inpatient claims (@fig-util-year). The 2023 cohort claims are incomplete, and the series flags 2023. Stays are short and vary little by subgroup, with a mean of `r N$los_mean$text` days and median of `r N$los_med$text` days (@fig-los). Among admissions, `r N$sev_mild$text` are classed as mild, `r N$sev_mod$text` as moderate and `r N$sev_sev$text` as severe (@fig-severity).
+
+```{r}
+#| label: fig-util-year
+#| fig-cap: "**Outpatient claims far outnumber inpatient claims in every year.** Weighted hospital claims by year and setting; the shaded year is incomplete in the cohort file. Companion: @tbl-util-year. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5
+f_util_year()
+```
+
+```{r}
+#| label: fig-los
+#| fig-cap: "**Stays last four to five days for every subgroup.** Mean length of stay in days of inpatient claims by subgroup. Companion: @tbl-los. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024."
+#| fig-width: 8
+#| fig-height: 3.8
+f_los()
+```
+
+```{r}
+#| label: fig-severity
+#| fig-cap: "**Mild admissions are the majority and one admission in ten is severe.** Weighted inpatient claims by severity level of the claim. Companion: @tbl-severity. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024."
+#| fig-width: 8
+#| fig-height: 3.4
+f_severity()
+```
+
+**The most frequent admission diagnoses are diabetes codes, followed by heart failure, functional dyspepsia, chronic kidney disease and other gastroenteritis and colitis of infectious and unspecified origin (A09).** For admissions, weighted claims total `r N$inp_e11$text` for E11, `r N$inp_e14$text` for E14 and `r N$inp_e10$text` for E10, versus `r N$inp_i50$text` for heart failure (I50) (@fig-inp-dx). Diabetes codes dominate because cohort selection is based on diabetes claims. Diagnoses after the diabetes codes name the conditions bringing patients to a ward alongside diabetes.
+
+```{r}
+#| label: fig-inp-dx
+#| fig-cap: "**Admissions are coded with diabetes itself first, then with heart failure and kidney disease.** Weighted inpatient claims for the twelve most frequent three-character diagnoses, excluding Z codes. Companion: @tbl-inp-dx. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5
+f_inp_dx()
+```
+
+### Referral {#sec-rq3-referral}
+
+**Outpatient hospital care passes through the referral gate and admissions do not: `r N$gate_out19$text` of the outpatient claims of 2019 carry a referral number against `r N$gate_inp19$text` of the inpatient claims.** The share of outpatient claims with a referral number was `r N$gate_out18$text` in 2018, `r N$gate_out19$text` in 2019, `r N$gate_out20$text` in 2020 and `r N$gate_out23$text` in 2023 (@fig-ref-gate). Admissions enter the hospital directly or through emergency care, so the first level acts as a gate for elective care only. Among claims with a recorded referrer, Puskesmas account for `r N$ref_pusk$text`, primary clinics for `r N$ref_clinic$text`, hospitals for `r N$ref_hosp$text` and general practitioners for `r N$ref_gp$text` (@fig-ref-type). Referrals usually stay local, with `r N$ref_same$text` of referred claims within the referrer's district and `r N$ref_prov$text` across a provincial boundary (@fig-ref-geo).
+
+```{r}
+#| label: fig-ref-gate
+#| fig-cap: "**Outpatient claims pass through the referral gate and inpatient claims almost never do.** Share of hospital claims with a referral number from primary care, by year and setting; the field is filled from 2018 to 2023 only. Companion: @tbl-ref-gate. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.5
+f_ref_gate()
+```
+
+```{r}
+#| label: fig-ref-type
+#| fig-cap: "**Puskesmas refer almost half of the referred claims.** Sample hospital claims by type of the referring facility; types below 0.2% are not shown. Companion: @tbl-ref-type. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024."
+#| fig-width: 8
+#| fig-height: 3.8
+f_ref_type()
+```
+
+```{r}
+#| label: fig-ref-geo
+#| fig-cap: "**Nine referrals in ten stay within the district of the referrer.** Share of referred hospital claims by the position of the serving hospital against the referrer. Companion: @tbl-ref-geo. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024."
+#| fig-width: 8
+#| fig-height: 3.2
+f_ref_geo()
+```
+
+### Distance from home {#sec-rq3-distance}
+
+**Most patients are treated in the district of residence, one hospital claim in five is served in another district, and the share served in another province is highest in Maluku-Papua.** Of the claims, `r N$res_same$text` are served in the district of residence, `r N$res_cross$text` in another district of the same province and `r N$res_prov$text` in another province (@fig-resfac). Care in another province accounts for `r N$out_mp$text` of claims for residents of Maluku-Papua versus `r N$out_java$text` for residents of Java (@fig-outdistrict).
+
+```{r}
+#| label: fig-resfac
+#| fig-cap: "**Four hospital claims in five are served in the district of residence.** Share of hospital claims by the position of the hospital against the district of residence. Companion: @tbl-resfac. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024."
+#| fig-width: 8
+#| fig-height: 3.2
+f_resfac()
+```
+
+```{r}
+#| label: fig-outdistrict
+#| fig-cap: "**Residents of Maluku-Papua leave their province for hospital care more often than residents of any other island.** Share of hospital claims served in a province other than the province of residence, by island of residence. Companion: @tbl-outdistrict. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024."
+#| fig-width: 8
+#| fig-height: 3.8
+f_outdistrict()
+```
+
+**Provincial service rates differ by a factor of more than ten: Papua has `r N$des_low$text` patients served per 1,000 members, while the province with the highest rate, `r N$des_best$text`, has `r N$des_high$text`.** The twelve provinces with the lowest rates lie in the east and on the outer islands of Sumatra, Kalimantan and Sulawesi (@fig-deserts). The claims cannot distinguish a lower supply of hospitals from lower diagnosis and lower enrolment of people needing care.
+
+```{r}
+#| label: fig-deserts
+#| fig-cap: "**The provinces with the lowest service rates are in the east and in the outer islands.** Weighted patients served per 1,000 JKN members of the province, for the twelve provinces with the lowest rate; the bracket shows how many times lower the rate is than in the province with the highest rate. Companion: @tbl-deserts. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5
+f_deserts()
+```
+
+## RQ4: How long do the patients stay in care, and what complications and outcomes follow? {#sec-results-rq4}
+
+### Continuity {#sec-rq4-continuity}
+
+**One patient in five has claims in a single calendar year, and the patients with the most years in care carry the most complications and the highest cost.** Of the patients, `r N$cont1$text` have claims in one year and `r N$cont7$text` in seven or more years (@fig-continuity). The mean number of microvascular complications rises from `r N$cc1$text` among patients with one year to `r N$cc7$text` among patients with seven or more years. The share ever admitted rises from `r N$inp1$text` to `r N$inp7$text`, and mean cost rises from IDR `r N$mc1$text` to IDR `r N$mc7$text` (@fig-cont-comp). More time in care allows more complications to be coded and more disease progression. The cohort draw adds patients with claims in one year, so the figures describe an association, not one patient's course.
+
+```{r}
+#| label: fig-continuity
+#| fig-cap: "**One patient in five is seen in one calendar year only.** Share of patients by the number of calendar years with a diabetes claim. Companion: @tbl-continuity. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.2
+f_continuity()
+```
+
+```{r}
+#| label: fig-cont-comp
+#| fig-cap: "**Complications rise with the number of years in care.** Mean number of microvascular complications (nephropathy, retinopathy, neuropathy and peripheral circulatory) by years with a claim. Companion: @tbl-cont-comp. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.2
+f_cont_comp()
+```
+
+### Complications {#sec-rq4-complications}
+
+**Neuropathy, peripheral circulatory complications and nephropathy are the most frequent complications, and only `r N$no_comp$text` of the patients have none.** Claims record neuropathy for `r N$comp_neuro$text` of patients, peripheral circulatory complications for `r N$comp_pvd$text`, nephropathy for `r N$comp_nephro$text`, coma for `r N$comp_coma$text`, chronic kidney disease for `r N$comp_ckd$text`, retinopathy for `r N$comp_retino$text` and ketoacidosis for `r N$comp_dka$text` (@fig-complications). Of the patients, `r N$comp3$text` have three or more complications (@fig-comp-count).
+
+```{r}
+#| label: fig-complications
+#| fig-cap: "**Neuropathy and peripheral circulatory complications are recorded most often.** Share of patients with a complication code, with the weighted count in brackets. Companion: @tbl-complications. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.2
+f_complications()
+```
+
+```{r}
+#| label: fig-comp-count
+#| fig-cap: "**Two patients in three have at least one complication.** Share of patients by the number of microvascular and circulatory complications. Companion: @tbl-comp-count. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4
+f_comp_count()
+```
+
+**Complications rise with age, and the patients with the insulin-dependent code carry the most.** Claims record neuropathy for `r N$neuro_1839$text` of patients aged 18 to 39 years and `r N$neuro_60$text` at 60 years or more, and nephropathy for `r N$nephro_1839$text` and `r N$nephro_60$text`, respectively (@fig-comp-age). Ketoacidosis is the exception, with a share of `r N$dka_u18$text` in patients under 18 years and `r N$dka_4059$text` at ages 40 to 59. By subgroup, claims record neuropathy for `r N$neuro_t1$text` of patients with the insulin-dependent code, `r N$neuro_t2$text` with the non-insulin-dependent code and `r N$neuro_oth$text` with other codes (@fig-comp-sub). The ranking agrees with interpreting the insulin-dependent code as a marker of longer and more severe disease.
+
+```{r}
+#| label: fig-comp-age
+#| fig-cap: "**Most complications are recorded more often at older ages, ketoacidosis in the young.** Weighted share of patients with each complication by age group. Companion: @tbl-comp-age. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.8
+f_comp_age()
+```
+
+```{r}
+#| label: fig-comp-sub
+#| fig-cap: "**Complications are recorded most often for the insulin-dependent code and least for other or unspecified diabetes.** Weighted share of patients with each complication by diabetes subgroup. Companion: @tbl-comp-sub. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.8
+f_comp_sub()
+```
+
+### Avoidable admission, readmission and deaths {#sec-rq4-outcomes}
+
+**Close to four admissions in ten have diabetes as the admission diagnosis, and one admission in ten is followed by a further admission within 30 days.** Diabetes was the admission diagnosis in `r N$acsc_pct$text` of the `r N$acsc_n$text` inpatient claims for cohort members (@tbl-outcomes). Per 100,000 JKN members the rate of such admissions was `r N$acsc24$text` in 2024 and `r N$acsc19$text` in 2019, the highest year of the series (@fig-acsc-rate). Readmission within 30 days follows `r N$readmit$text` of inpatient claims, counted per claim rather than per episode of care. Avoidable hospitalisation serves as an indicator of access to and quality of primary care [@rosano2013]. Admissions with diabetes as the admission diagnosis form the numerator of such an indicator without the exclusions of a formal definition.
+
+```{r}
+#| label: tbl-outcomes
+#| tbl-cap: "Outcomes and process indicators of the cohort"
+t_outcomes()
+```
+
+*Note.* The avoidable admission share uses all admissions of cohort members as the denominator. The amputation group counts claims in an INA-CBG group named as an amputation. Claims with a peripheral circulatory complication are a separate measure. The mortality measure uses the year of death in the member file and undercounts deaths. *Source:* BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024.
+
+```{r}
+#| label: fig-acsc-rate
+#| fig-cap: "**Admissions with diabetes as the admission diagnosis per 100,000 members peaked in 2019.** Weighted inpatient claims with diabetes as the admission diagnosis per 100,000 JKN members; the shaded year is incomplete in the cohort file. Companion: @tbl-acsc-rate. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.5
+f_acsc_rate()
+```
+
+**Amputation groups are rare against peripheral circulatory complications: `r N$amp_inacbg$text` claims in an amputation group against `r N$amp_e1x5$text` with a peripheral circulatory complication.** Adding or equating the counts would misrepresent the measures because most claims with the circulatory complication code do not involve an amputation (@fig-amput). The member file records a year of death for `r N$mort_crude$text` of patients, a lower bound, and discharge status records `r N$mort24$text` weighted deaths in hospital in 2024 (@fig-mort-inhosp).
+
+```{r}
+#| label: fig-amput
+#| fig-cap: "**Claims in an amputation group are a small part of the claims with a peripheral circulatory complication.** Sample inpatient claims: peripheral circulatory complication (E1x.5) and amputation group. Companion: @tbl-amput. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024."
+#| fig-width: 8
+#| fig-height: 3
+f_amput()
+```
+
+```{r}
+#| label: fig-mort-inhosp
+#| fig-cap: "**Deaths in hospital are recorded in a few years only and are a lower bound.** Weighted inpatient claims with death as the discharge status; the shaded year is incomplete in the cohort file. Companion: @tbl-mort-inhosp. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.2
+f_mort_inhosp()
+```
+
+### Comorbid conditions {#sec-rq4-comorbid}
+
+**Diabetes rarely stands alone: two patients in three have hypertension, and one in five has ischaemic heart disease or heart failure.** Claims record hypertension for `r N$com_ht$text` of patients, ischaemic heart disease for `r N$com_ihd$text`, heart failure for `r N$com_hf$text`, kidney disease for `r N$com_ckd$text` and stroke for `r N$com_stroke$text` (@fig-comorbid). Each condition becomes more frequent with age. Hypertension shares are `r N$ht_1839$text` at ages 18 to 39 years and `r N$ht_60$text` at 60 years or more, and ischaemic heart disease shares `r N$ihd_1839$text` and `r N$ihd_60$text` (@fig-com-age, @fig-com-sub).
+
+```{r}
+#| label: fig-comorbid
+#| fig-cap: "**Hypertension accompanies two patients in three.** Share of patients with each comorbid condition, with the sample count in brackets. Companion: @tbl-comorbid. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024."
+#| fig-width: 8
+#| fig-height: 3.8
+f_comorbid()
+```
+
+```{r}
+#| label: fig-com-age
+#| fig-cap: "**Cardiometabolic comorbidity rises steeply with age.** Weighted share of patients with each comorbid condition by age group. Companion: @tbl-com-age. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.8
+f_com_age()
+```
+
+```{r}
+#| label: fig-com-sub
+#| fig-cap: "**Hypertension and heart disease are most frequent for the insulin-dependent code.** Weighted share of patients with each comorbid condition by diabetes subgroup. Companion: @tbl-com-sub. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.8
+f_com_sub()
+```
+
+**Hypertension and neuropathy occur together in `r N$co_top$text` of patients, and the pairs of hypertension with heart disease, heart failure and kidney complications follow.** The matrix gives the share of patients with both conditions (@fig-cooccur, @tbl-cooccur). The cluster of hypertension, heart disease and kidney disease is the tightest, and the cluster calls for a care model treating the conditions together and not one by one.
+
+```{r}
+#| label: fig-cooccur
+#| fig-cap: "**Hypertension is part of most of the frequent pairs of conditions.** Weighted share of patients with both conditions; the diagonal is the share with each single condition. Companion: @tbl-cooccur. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5.4
+f_cooccur()
+```
+
+```{r}
+#| label: tbl-cooccur
+#| tbl-cap: "The fifteen most frequent pairs of conditions"
+t_cooccur()
+```
+
+*Note.* Weighted share of patients with both conditions. Pairs appear in both orders. *Source:* BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024.
+
+## RQ5: What does diabetes care cost? {#sec-results-rq5}
+
+### Spending per year {#sec-rq5-year}
+
+**JKN paid IDR `r N$cost24_tril$text` trillion in 2024 for hospital claims for diabetes in the regular sample, projected to the national level, with a mean of IDR `r N$cost24_mean$text` per claim.** Spending rose from IDR `r N$cost15_tril$text` trillion in 2015, fell in 2020, then rose every year (@tbl-cost-year, @fig-cost-year). Annual figures use verified amounts for claims with positive amounts, without accumulation across years. In-sample spending in 2024 was IDR `r N$cost24_insm$text` billion. In the regular sample, claims rose `r N$claims_fold$text` times from 2015 to 2024 while the mean amount per claim fell by `r N$mean_fall$text`, so spending grew more slowly than the claim count.
+
+```{r}
+#| label: tbl-cost-year
+#| tbl-cap: "Hospital spending for diabetes per year, regular sample"
+t_cost_year()
+```
+
+*Note.* In-sample spending sums verified amounts for claims in the sample. The national projection applies the member weight to each claim. Only claims with a verified amount above zero are included. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: fig-cost-year
+#| fig-cap: "**Hospital spending rose from 2015 to 2019, fell in 2020 and then rose in every year to its highest level in 2024.** Verified amounts in trillions of rupiah, projected to the national level, regular sample. Companion: @tbl-cost-year. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.5
+f_cost_year()
+```
+
+### Spending by subgroup, setting and service {#sec-rq5-sub}
+
+**An inpatient claim costs about `r N$inp_mult$text` times an outpatient claim, so admissions are the main lever on the cost per claim.** The mean verified amount in the cohort is IDR `r N$mean_inp$text` per inpatient claim versus IDR `r N$mean_out$text` per outpatient claim (@fig-mean-cost). Inpatient claims account for `r N$inp_claim_share$text` of claims and `r N$inp_cost_share$text` of spending (@fig-cost-sub). The pattern holds in every subgroup, so an admission is expensive regardless of the diabetes subgroup code. Claims with diabetes only in a secondary diagnosis have no subgroup, account for `r N$sec_cost$text` billion rupiah in inpatient spending and appear separately as diabetes in a secondary diagnosis only.
+
+```{r}
+#| label: fig-cost-sub
+#| fig-cap: "**Inpatient spending is large in every subgroup despite the small number of admissions.** Weighted spending in billions of rupiah by subgroup and setting, cohort; the claims with diabetes only in the secondary diagnosis are in the companion table. Companion: @tbl-cost-sub. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4
+f_cost_sub()
+```
+
+```{r}
+#| label: fig-mean-cost
+#| fig-cap: "**An inpatient claim costs more than twenty times an outpatient claim in every subgroup.** Mean verified amount per claim by subgroup and setting, cohort. Companion: @tbl-mean-cost. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4
+f_mean_cost()
+```
+
+**Chronic disease groups dominate the claims and the spending, and the group of diabetes with a mild nutritional or metabolic disorder has the highest mean amount per claim.** The group of other minor chronic disease has the most claims, with spending of IDR `r N$cbg_top_bil$text` billion. The group of diabetes with a mild nutritional or metabolic disorder costs IDR `r N$cbg_diab_mean$text` per claim and IDR `r N$cbg_diab_bil$text` billion overall (@fig-cbg).
+
+```{r}
+#| label: fig-cbg
+#| fig-cap: "**Spending by INA-CBG group is led by chronic disease groups, and diabetes admissions have the highest mean amount per claim.** Weighted spending in billions of rupiah for the twelve INA-CBG groups with the most claims, cohort. Companion: @tbl-cbg. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5.2
+f_cbg()
+```
+
+### Concentration and cost per patient {#sec-rq5-patient}
+
+**Spending is concentrated: the `r N$par_10$text` of patients with the highest cost absorbs `r N$par_10_share$text` of the spending, and the top 1% absorbs `r N$par_1_share$text`.** The top 5% accounts for `r N$par_5_share$text` and the top 20% for `r N$par_20_share$text` (@fig-pareto). Mean cost per patient rises with the number of complications, from IDR `r N$cbc0$text` with none to IDR `r N$cbc2$text` with two or more (a `r N$cbc_mult$text`-fold rise), and the share ever admitted rises from `r N$cbc_inp0$text` to `r N$cbc_inp2$text` (@fig-cost-by-comp). Cost per patient is highest for the oldest patients and for non-workers (@fig-cost-percapita).
+
+```{r}
+#| label: fig-pareto
+#| fig-cap: "**A tenth of the patients account for two fifths of the spending.** Share of total spending absorbed by the highest-cost patients, cohort. Companion: @tbl-pareto. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.2
+f_pareto()
+```
+
+```{r}
+#| label: fig-cost-by-comp
+#| fig-cap: "**The cost per patient triples between patients without complications and patients with two or more.** Mean cost per patient by the number of complications, cohort. Companion: @tbl-cost-by-comp. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024."
+#| fig-width: 8
+#| fig-height: 3.6
+f_cost_by_comp()
+```
+
+```{r}
+#| label: fig-cost-percapita
+#| fig-cap: "**Cost per patient is highest for patients aged 60 years or more and for non-workers.** Mean cost per patient by age group and membership segment, cohort. Companion: @tbl-cost-percapita. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.5
+f_cost_percapita()
+```
+
+## RQ6: How equal are service use and cost? {#sec-results-rq6}
+
+### Served rate by membership segment {#sec-rq6-segment}
+
+**Self-paying members are served `r N$icl_ratio$text` times as often as subsidised members per member of the segment, and the pattern is the inverse care law.** The served rate per 1,000 members is `r N$sr_bp$text` for non-workers and `r N$sr_pbpu$text` for self-paying members, versus `r N$sr_ppu$text` for wage earners, `r N$sr_apbd$text` for regionally subsidised members and `r N$sr_apbn$text` for centrally subsidised members (@tbl-served-rate-seg, @fig-served-rate-seg). The self-paying rate is `r N$icl_ratio$text` times the mean of the two subsidised rates. Part of the gap is selection: people who are ill enrol in the self-paying segment. A barrier to diagnosis and care for the subsidised poor may explain another part. Claims cannot separate the contributions.
+
+```{r}
+#| label: tbl-served-rate-seg
+#| tbl-cap: "Patients served per 1,000 JKN members by membership segment"
+t_served_rate_seg()
+```
+
+*Note.* Weighted patients in each segment divided by weighted members of the same segment in the regular sample. *Source:* BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024.
+
+```{r}
+#| label: fig-served-rate-seg
+#| fig-cap: "**The served rate is highest for non-workers and self-paying members and lowest for the subsidised poor.** Patients served per 1,000 members of each membership segment. Companion: @tbl-served-rate-seg. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024."
+#| fig-width: 8
+#| fig-height: 3.8
+f_served_rate_seg()
+```
+
+### Use and cost among the patients served {#sec-rq6-use}
+
+**Once a patient is in the system, use and cost differ little by segment, and the differences by segment are smaller than the differences in who enters.** Non-workers and centrally subsidised patients have `r N$mv_bp$text` and `r N$mv_apbn$text` visits per patient, respectively, and mean costs of IDR `r N$mcost_bp$text` and IDR `r N$mcost_apbn$text` per patient (@fig-equity-seg). The share of patients ever admitted ranges only from `r N$gr_min$text` to `r N$gr_max$text` across segments (@fig-ses-gradient, @tbl-ses-gradient). Concentration index values are close to zero for visits per patient (`r N$ci_visits$text`), admission (`r N$ci_inp$text`) and the number of complications (`r N$ci_comp$text`) (@fig-ci, @tbl-ci). The chi-square test of admission by segment is statistically significant (chi-square `r N$chisq$text`, `r N$chisq_df$text` degrees of freedom), with a very weak association (Cramér's V of `r N$cramers$text`). Among patients, access differs little by segment, while the ratio of the served rates shows a large difference in who is diagnosed and served.
+
+```{r}
+#| label: fig-equity-seg
+#| fig-cap: "**Visits and cost per patient are higher for non-workers and lower for the subsidised segments.** Mean visits per patient and mean cost per patient by membership segment, cohort. Companion: @tbl-equity-seg. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024."
+#| fig-width: 8
+#| fig-height: 6.5
+f_equity_seg()
+```
+
+```{r}
+#| label: fig-ses-gradient
+#| fig-cap: "**The share of patients ever admitted varies little by segment.** Weighted share of patients with at least one inpatient claim by membership segment. Companion: @tbl-ses-gradient. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024."
+#| fig-width: 8
+#| fig-height: 3.8
+f_ses_gradient()
+```
+
+```{r}
+#| label: tbl-ses-gradient
+#| tbl-cap: "Patients ever admitted by membership segment"
+t_ses_gradient()
+```
+
+*Note.* Sample patients and weighted share of patients with at least one inpatient claim; the chi-square test uses the sample counts. *Source:* BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024.
+
+```{r}
+#| label: fig-ci
+#| fig-cap: "**The concentration indices are close to zero: patients in higher-ranked segments use slightly more visits.** Concentration index of three outcomes with the membership segment as the socio-economic rank (poorest first). Companion: @tbl-ci. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024."
+#| fig-width: 8
+#| fig-height: 3.4
+f_ci()
+```
+
+```{r}
+#| label: tbl-ci
+#| tbl-cap: "Concentration index of use and complications by membership segment"
+t_ci()
+```
+
+*Note.* The Kakwani index uses patient-level outcomes and patient weights. The segment rank is PBI central, PBI regional, self-paying, wage earners, non-workers. The rank is a proxy for socio-economic position and not household wealth. *Source:* BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024.
+
+### Use and cost by island and age-standardised ratio {#sec-rq6-island}
+
+**Patients in Java have the most visits and patients outside Java more often reach the ward.** Mean visits per patient are `r N$mv_java$text` in Java versus `r N$mv_mp$text` in Maluku-Papua, while the share ever admitted is `r N$inp_java$text` in Java and `r N$inp_mp$text` in Maluku-Papua (@fig-equity-island). Patients outside Java may reach care later, when diabetes requires admission. The claims cannot test the explanation. The age-standardised ratio, from an earlier calculation of the same data and not recomputed for this report, is `r N$ageratio_bp$text` for non-workers and `r N$ageratio_ppu$text` for wage earners, so wage earners have more patients than the age composition of the cohort predicts and non-workers fewer (@fig-age-std, @tbl-age-std).
+
+```{r}
+#| label: fig-equity-island
+#| fig-cap: "**Visits per patient fall with the distance from Java, while admission shares do not.** Mean visits per patient and mean cost per patient by island of residence, cohort. Companion: @tbl-equity-island. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024."
+#| fig-width: 8
+#| fig-height: 6.5
+f_equity_island()
+```
+
+```{r}
+#| label: fig-age-std
+#| fig-cap: "**Age-standardised ratios by segment, from an earlier calculation of the same data.** Ratio of the patients of each segment to the number expected from the age composition of the cohort, with the 2020 census age structure as standard; the values are not recomputed for this report. Companion: @tbl-age-std. Source: BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024."
+#| fig-width: 8
+#| fig-height: 3.8
+f_age_std()
+```
+
+```{r}
+#| label: tbl-age-std
+#| tbl-cap: "Age-standardised ratio by membership segment (from an earlier calculation of the same data)"
+t_age_std()
+```
+
+*Note.* Direct standardisation to the 2020 census age structure; the ratio is relative to the composition of the cohort and is not an absolute rate. The values are from an earlier calculation of the same data and are not recomputed for this report, because the standard population of that calculation is not available. *Source:* BPJS Kesehatan Sample Data, thematic cohort for diabetes, 2015-2024.

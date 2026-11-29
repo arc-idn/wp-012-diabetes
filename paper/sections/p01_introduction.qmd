@@ -1,0 +1,24 @@
+# Introduction {#sec-intro}
+
+## Diabetes and the national health insurance
+
+**Diabetes is common in Indonesia, mostly undiagnosed, and expensive for the national health insurance scheme.** The International Diabetes Federation estimated diabetes prevalence at `r N$idf_pct$text` among adults aged 20 to 79 years worldwide in 2021, or `r N$idf_n$text` million people, and projected `r N$idf_2045$text` million people by 2045 [@sun2022]. A pooled analysis of 1,108 population surveys estimated `r N$nrcd_n$text` million adults with diabetes in 2022. The largest increases were in low-income and middle-income countries in south-east and south Asia [@zhou2024]. The Indonesia Health Survey of 2023 measured diabetes in `r N$ski_meas$text` of the population by a blood glucose test, while `r N$ski_diag$text` of people aged 15 years and older reported a diagnosis by a physician [@ski2023; @ski2023fs]. In an analysis of the 2018 basic health survey, about four in five adults whose blood glucose met the criteria for diabetes had no diagnosis [@ferdina2025].
+
+Since 2014, the social security agency BPJS Kesehatan has operated the national health insurance scheme, *Jaminan Kesehatan Nasional* (JKN), and JKN now covers most of the population [@agustina2019; @mboi2018]. Diabetes is the diagnosis for a large share of claims paid by JKN. An evaluation of primary care payment reform reported IDR `r N$pratama_claims$text` trillion in JKN claims for diabetes alone in 2022 [@pratama2026]. Programme managers at BPJS Kesehatan and the Ministry of Health need to know how many people with diabetes JKN serves, where patients are treated, how long patients stay in care, what complications reach hospital and what care costs.
+
+## What claims can and cannot show
+
+**Claims describe only people who reach a covered service.** A person with diabetes appears in the claims only when a facility records a diagnosis code and submits a claim. People who are undiagnosed, do not seek care or pay outside the scheme are absent. The served population is therefore a lower bound on the number of people with diabetes. Claims lack laboratory values, so glycaemic control cannot be measured. The accuracy of diabetes case definitions based on diagnosis codes also varies by setting and definition [@khokhar2016]. Claims record the steps in care (primary care visit, referral, hospital outpatient clinic or admission), diagnoses on each claim, length of stay, verified amount paid, and the patient's membership segment and province. The recorded fields describe who is served, how care is delivered and what care costs.
+
+The BPJS Kesehatan Sample Data support a national description of care. The data include a sample of members and claims for sampled members from 2015 to 2024, with weights to project the sample to all members [@fatimah2025]. A previous analysis of the same sample estimated the effect of performance-based capitation on primary care for diabetes [@pratama2026]. The paper describes diabetes care from primary care to hospital, care costs and inequality of access over ten years.
+
+## Research questions
+
+The paper answers six questions, each linked to one results section and to the hypotheses in @sec-framework.
+
+1. **Size and trend.** How many people with diabetes does JKN serve each year, and how has the number changed from 2015 to 2024?
+2. **Profile.** Who are the patients by diabetes subgroup, age, sex, membership segment and region, and how do the patients differ from all JKN members?
+3. **Pathway.** Where do the patients receive care: in primary care, through referral, in hospital outpatient clinics or in inpatient wards, and how far from home?
+4. **Continuity, complications and outcomes.** How long do the patients stay in care, what complications and comorbid conditions reach the claims, and what follows an admission?
+5. **Cost.** What does the scheme pay, for what services and for what patients?
+6. **Inequality.** How equal are service use and cost across membership segments and regions?

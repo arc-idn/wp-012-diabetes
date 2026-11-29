@@ -1,0 +1,46 @@
+# Methods {#sec-methods}
+
+## Units, weights and denominators {#sec-methods-units}
+
+**Each exhibit identifies the unit and sample because the two samples answer different questions.** Cohort exhibits on profile, complications, comorbidity, cost per patient and equity use the patient as the unit. Exhibits on utilisation, referral, length of stay, severity and spending per claim use the claim as the unit. Each claim carries the member's weight for the claim year. Each patient's weight is the largest of the patient's claim weights. National trends, served rates and comparisons with all JKN members come from the regular sample. The regular sample uses design-based weights. The analysis draws no national trend inference from single-year cohort figures because the cohort draw is enriched around the seed year and the 2023 hospital file is incomplete.
+
+Served rates divide the weighted patients in the regular sample for each year by the number of JKN members for the same year, `r N$jkn15$text` million in 2015 and `r N$jkn24$text` million in 2024. The annual membership figures come from the agency and the national social security council. The sample data lack the series, so the analysis uses published figures as national constants. The served share of adults in the cascade divides the same rate by the share of members aged 18 years or more in the regular sample (@sec-results-rq1).
+
+## Outcomes by research question {#sec-methods-outcomes}
+
+**Each research question has fixed outcomes aligned with the pathway in @fig-framework.** For size and trend (RQ1), the outcomes cover patients served per year and per 100,000 members, diagnostic and subgroup shares, and the cascade against the national survey. The patient profile (RQ2) covers age, sex, ward class, membership segment and island, with the representation index against all JKN members. The care pathway (RQ3) covers primary care and hospital coverage, diagnoses seen in primary care, hospital claims by year and setting, length of stay, admission severity (field FKL23, where 2 is mild, 3 moderate and 4 severe), admission diagnoses, the referral gate, referrer type, referral geography and distance between the district of residence and the hospital district. Continuity, complications and outcomes (RQ4) cover the number of calendar years with a claim, complications and comorbid conditions, avoidable admissions, readmission, the amputation group, deaths in hospital and the year of death in the member file. Cost (RQ5) covers spending per year, subgroup, setting, INA-CBG group and patient, and the concentration of spending. Inequality (RQ6) covers use and cost by segment and island, served rate by segment and province, the concentration index and the age-standardised ratio.
+
+## Cost {#sec-methods-cost}
+
+**Cost is the verified amount paid by BPJS Kesehatan, not the amount billed by the facility.** The verified amount (field FKL48) is summed over claims with an amount above zero and weighted by the claim weight. The facility's billed amount (field FKL47) differs from the verified amount by `r N$cost_diff_pct$text` in total (Appendix A.2). Spending figures are in billions or trillions of rupiah. Mean cost per claim averages the verified amounts for claims in the sample. The regular sample supplies the national spending series. The cohort supplies spending by subgroup, INA-CBG group, complication status and patient characteristic. Cohort spending is not a national projection.
+
+## Measures of inequality {#sec-methods-equity}
+
+**Three measures describe inequality. None uses household wealth because the claims contain no household wealth measure.** The representation index divides a category's share of patients by the same category's share of all JKN members. A value above 1 means over-representation among patients. The served rate of a membership segment divides the weighted patients of the segment by the weighted members of the segment in the regular sample. The ratio of the served rate of self-paying members (PBPU) to the mean served rate of the two subsidised segments (PBI) quantifies the inverse care law, the observation of least care where need is greatest [@hart1971]. The concentration index measures the distribution of an outcome along a socio-economic ranking. The ranking uses a fixed order of membership segments from the subsidised poor to the non-workers. The concentration index is the Kakwani index for the patient-level outcome, calculated with patient weights [@wagstaff1991]. A positive index shows an outcome concentrated in the higher-ranked segments. The membership segment is a proxy for socio-economic position. The self-paying segment includes people who enrol when ill, and the non-worker segment includes pensioners and veterans with separate entitlements. A chi-square test of the share of patients ever admitted by segment complements the index, with Cramér's V as the effect size. The age-standardised ratio in @tbl-age-std comes from an earlier calculation using the same data. The standard population for the calculation is unavailable, so the analysis retained the earlier ratio without recomputation.
+
+## Inference and assumptions {#sec-methods-assumptions}
+
+**The descriptive analysis uses projection weights, computes no confidence intervals and supports no causal interpretation of the exhibits.** The analysis assesses each hypothesis by whether the descriptive results agree or disagree with the expectation (@sec-discussion-hyp). Five assumptions fix the scope of the exhibits. Each assumption carries forward a method choice from earlier analyses of the same data. @tbl-case-scope gives the case definition for each group of exhibits. Appendix A.2 shows how the two exhibits with wider scope change under the principal-diagnosis definition.
+
+```{r}
+#| label: tbl-case-scope
+#| tbl-cap: "Case definition and sample used for each group of exhibits"
+tab(data.frame(
+  Exhibits = c("Profile, pathway, complications, comorbidity, cost and equity", "Trend and served rate", "Coverage by level of care", "Hospital spending, regular sample", "Primary care visits"),
+  Sample = c("Thematic cohort", "Regular sample", "Regular sample", "Regular sample", "Regular sample"),
+  `Case definition` = c(
+    "Hospital claim with an E10-E14 code in the admission diagnosis or in the secondary diagnoses.",
+    "Hospital claim with an E10-E14 code in the principal diagnosis (the first filled of four fields) or in the secondary diagnoses.",
+    "Hospital claim with an E10-E14 code in any of the four diagnosis fields or in the secondary diagnoses, together with primary care visits coded E10-E14.",
+    "As the coverage, without the claims whose admission diagnosis is a follow-up contact (Z09) and whose diabetes code appears only in the two principal diagnosis fields.",
+    "Primary care visit with an E10-E14 code in the diagnosis field of the visit."),
+  Reason = c(
+    "Definition of the cohort in earlier analyses of the same data.",
+    "The admission diagnosis is empty in 2015 and 2016; the change follows the convention of the thematic reports.",
+    "Scope kept from earlier analyses of the same data.",
+    "Scope kept from earlier analyses of the same data.",
+    "Primary care claims carry one diagnosis field."),
+  check.names = FALSE))
+```
+
+*Note.* Coverage and spending have wider scopes than the trend. Appendix A.2 gives both exhibits under the narrower scope. *Source:* this study.
